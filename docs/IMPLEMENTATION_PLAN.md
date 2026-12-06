@@ -1,5 +1,12 @@
 # OmniSocial V1 Implementation Plan
 
+## SOC-022: local dependency refresh
+
+Update the npm-distributed n8n 2.x runtime, Node 24 LTS, Playwright, Sharp and
+Node type declarations. The supported n8n npm runtime remains on Node 24.
+Validate strict typechecking and all 73 tests with synthetic data. Preserve
+the existing operator runtime and account profiles.
+
 ## SOC-021: stale-worker run allocation
 
 Status: source candidate; all 73 repository tests, including synthetic Chromium
