@@ -6,21 +6,17 @@ authenticated health operation. Account sessions remain unconnected.
 
 ## Pinned distribution
 
-- Node.js `24.21.0`, already installed on the development Mac.
-- n8n Community Edition `2.41.6`, official stable npm distribution checked on
-  2026-10-03 against registry metadata and the upstream release.
-- Playwright `1.63.0`; use its bundled Chromium, not daily Chrome.
-- Bundled Chromium observed at `153.0.8010.12` in a successful empty headless launch.
+- Node.js `24.23.0` LTS and npm `12.2.3`.
+- n8n Community Edition `2.50.7` from the official npm distribution, checked on
+  2026-12-06 against registry metadata.
+- Playwright `1.65.2` and its bundled Chromium.
 - SQLite via Node's built-in `node:sqlite`, tied to the Node pin.
 - Exact dependency resolution and integrity are recorded in `package-lock.json`.
 
-Docker CLI exists, but its daemon was unavailable. The supported n8n 2.x npm
-distribution avoids installing the development monorepo or starting unrelated
-Docker workloads. Reassess distribution support before upgrading n8n to 3.x.
-No cloud subscription or paid license is needed for this foundation. Community
-Edition workflow versioning uses sanitized Git exports, not paid source control.
-The current official installation guide deprecates npm from n8n 3.0; this pin
-is 2.x. Container migration is required before that upgrade.
+n8n's npm installation supports Node through 24.x. n8n 3.x requires a
+distribution migration, including an isolated restore of the n8n database and
+encryption key and fixture validation before switching the existing profile.
+Community Edition workflow versioning uses sanitized Git exports.
 
 ## Install and start manually
 
@@ -42,7 +38,7 @@ the browser. Do not send passwords or MFA to chat. This owner setup is separate
 from social-platform login and does not enable publication. The launcher binds
 the editor to loopback. Do not expose it through port forwarding or tunnels.
 Stop each terminal with Ctrl+C. There is no launch agent, scheduler or autostart.
-The installed npm `12.0.2` blocks dependency install scripts by default. The
+The installed npm `12.2.3` blocks dependency install scripts by default. The
 project allows only pinned `sqlite3@5.1.7` and `isolated-vm@7.0.1` native builds
 needed by n8n; initial native dependencies were rebuilt with this policy.
 Other optional provider/profiling scripts remain blocked. Their adapters are
@@ -177,7 +173,7 @@ SOC-003 commit; its roadmap entry remains a proposal until audited and started.
 
 ## Primary sources
 
-- [n8n 2.41.6 release](https://github.com/n8n-io/n8n/releases/tag/n8n%402.41.6).
+- [n8n 2.50.7 release](https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.7).
 - [Official npm installation](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm.md).
 - [Deployment settings](https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment.md).
 - [Security settings](https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/security.md).
