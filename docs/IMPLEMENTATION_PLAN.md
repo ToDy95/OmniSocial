@@ -1,5 +1,14 @@
 # OmniSocial V1 Implementation Plan
 
+## SOC-023: Build Journal links in Pinterest handoffs
+
+Accept canonical Portfolio edition URLs under /updates/<edition> alongside blog
+articles. Preserve the authorized-run, account, board, media and receipt checks.
+Reject the archive and image routes. Portfolio's VPS job owns period generation
+and its approved API distribution. OmniSocial's assisted handoffs remain
+available for the channels that need an owner action. Local Pinterest adapter
+fixtures pass. No provider submission was made.
+
 ## SOC-022: local dependency refresh
 
 Update the npm-distributed n8n 2.x runtime, Node 24 LTS, Playwright, Sharp and

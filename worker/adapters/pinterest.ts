@@ -7,7 +7,8 @@ export function pinterest(item: Item, context: Context) {
   if (item.payload.title.length > 100 || item.payload.caption.length > 800 || !item.payload.title.trim()) return blocked(item, 'pin_copy_review_required');
   let link: URL;
   try { link = new URL(item.canonicalUrl); } catch { return blocked(item, 'article_link_invalid'); }
-  if (link.protocol !== 'https:' || link.hostname !== 'www.razvantodica.com' || link.username || link.password || !link.pathname.startsWith('/blog/')) return blocked(item, 'article_link_invalid');
+  const isArticle = link.pathname.startsWith('/blog/') || /^\/updates\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(link.pathname);
+  if (link.protocol !== 'https:' || link.hostname !== 'www.razvantodica.com' || link.username || link.password || !isArticle) return blocked(item, 'article_link_invalid');
   if (item.payload.visibility !== 'public') return blocked(item, 'public_destination_required');
   return handoff(item, context, 'https://www.pinterest.com/pin-builder/', [
     'Owner verifies the separate Personal/Business identity and approved writable public board.',
